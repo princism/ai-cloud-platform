@@ -1,0 +1,22 @@
+name: terraform-state-backend
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: terraform-state-db
+
+    environment:
+      POSTGRES_DB: terraform_state
+      POSTGRES_USER: terraform
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Password required}
+
+    ports:
+      - "127.0.0.1:15432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
